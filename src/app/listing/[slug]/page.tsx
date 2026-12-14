@@ -2,9 +2,9 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { BadgeCheck, MapPin, Phone, Mail } from "lucide-react";
 import { db } from "@/lib/db";
-import { typeLabel, DAYS, getPlaceholderPhoto, googleMapsUrl, generateListingDescription, getStateAbbr } from "@/lib/utils";
+import { typeLabel, DAYS, getPlaceholderPhoto, googleMapsUrl, generateListingDescription, getStateAbbr, formatPhone } from "@/lib/utils";
 import MapWrapper from "@/components/map/MapWrapper";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ReviewSection from "@/components/listings/ReviewSection";
@@ -13,6 +13,8 @@ import UnclaimedBanner from "@/components/listings/UnclaimedBanner";
 import AffiliateWidget from "@/components/listings/AffiliateWidget";
 import ShareButton from "@/components/listings/ShareButton";
 import ListingCard from "@/components/listings/ListingCard";
+import AdvertiseCard from "@/components/listings/AdvertiseCard";
+import type { Listing } from "@/types";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -31,8 +33,8 @@ export async function generateStaticParams() {
 
 const getListing = cache(async (slug: string) => {
   try {
-    return await db.listing.findUnique({
-      where: { slug },
+    return await db.listing.findFirst({
+      where: { slug, isActive: true },
       include: {
         images: true,
         amenities: true,
@@ -53,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description =
     listing.description ??
     generateListingDescription({ name: listing.name, city: listing.city, state: listing.state, type: listing.type, phone: listing.phone });
-  const ogImage = listing.images.find((i: any) => i.isPrimary)?.url ?? listing.images[0]?.url;
+  const ogImage = listing.images.find((i) => i.isPrimary)?.url ?? listing.images[0]?.url;
   return {
     title: `${listing.name} — Pet Boarding in ${listing.city}, ${stateAbbr}`,
     description,
@@ -73,10 +75,10 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const listing = await getListing(slug);
   if (!listing) notFound();
 
-  let similarListings: any[] = [];
+  let similarListings: Listing[] = [];
   try {
     similarListings = await db.listing.findMany({
-      where: { isActive: true, citySlug: listing.citySlug, id: { not: listing.id } },
+      where: { isActive: true, stateSlug: listing.stateSlug, citySlug: listing.citySlug, id: { not: listing.id } },
       include: { images: true, amenities: true },
       orderBy: [{ tier: "desc" }, { isVerified: "desc" }],
       take: 3,
@@ -85,8 +87,8 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
     /* ignore */
   }
 
-  const primaryImage = listing.images.find((i: any) => i.isPrimary) ?? listing.images[0];
-  const otherImages = listing.images.filter((i: any) => i !== primaryImage).slice(0, 2);
+  const primaryImage = listing.images.find((i) => i.isPrimary) ?? listing.images[0];
+  const otherImages = listing.images.filter((i) => i !== primaryImage).slice(0, 2);
   const photoUrl = primaryImage?.url ?? getPlaceholderPhoto(listing.id, listing.type);
   const isLogo = photoUrl.includes("logo");
   const mapsUrl = googleMapsUrl(listing);
@@ -107,7 +109,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
 
   const avgRating =
     listing.reviews.length > 0
-      ? listing.reviews.reduce((s: number, r: any) => s + r.rating, 0) / listing.reviews.length
+      ? listing.reviews.reduce((s, r) => s + r.rating, 0) / listing.reviews.length
       : null;
   const avgStr = avgRating ? avgRating.toFixed(1) : null;
   const starsFull = avgRating ? Math.round(avgRating) : 0;
@@ -146,19 +148,31 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
       : {}),
   };
 
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://petbednstay.com" },
+      { "@type": "ListItem", position: 2, name: `Pet Boarding in ${listing.state}`, item: `https://petbednstay.com/${listing.stateSlug}` },
+      { "@type": "ListItem", position: 3, name: listing.city, item: `https://petbednstay.com/${listing.stateSlug}/${listing.citySlug}` },
+      { "@type": "ListItem", position: 4, name: listing.name, item: `https://petbednstay.com/listing/${listing.slug}` },
+    ],
+  };
+
   return (
     <div className="bg-cream min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       {/* Gallery */}
-      <div className="h-[420px] grid grid-cols-[2fr_1fr] gap-1 overflow-hidden bg-g-dark">
+      <div className="h-[260px] sm:h-[420px] grid gap-1 overflow-hidden bg-g-dark" style={{ gridTemplateColumns: otherImages.length > 0 ? "2fr 1fr" : "1fr" }}>
         <div className="relative bg-g-pale">
           <Image
             src={photoUrl}
             alt={listing.name}
             fill
             className={isLogo ? "object-contain p-6" : "object-cover"}
-            sizes="66vw"
+            sizes={otherImages.length > 0 ? "66vw" : "100vw"}
             priority
           />
           {isFeatured && (
@@ -167,20 +181,15 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             </div>
           )}
         </div>
-        <div className="grid grid-rows-2 gap-1">
-          {otherImages.length > 0 ? (
-            otherImages.map((img: any) => (
+        {otherImages.length > 0 && (
+          <div className="grid auto-rows-fr gap-1">
+            {otherImages.map((img) => (
               <div key={img.id} className="relative bg-g-pale/80">
                 <Image src={img.url} alt={listing.name} fill className="object-cover" sizes="33vw" />
               </div>
-            ))
-          ) : (
-            <>
-              <div className="bg-g-pale/60" />
-              <div className="bg-g-pale/40" />
-            </>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Page body */}
@@ -215,6 +224,11 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                   <span className="text-[.8rem] text-ptext-soft">{listing.reviews.length} reviews</span>
                 </div>
               )}
+              {listing.isVerified && (
+                <div className="flex items-center gap-1 text-[.88rem] font-semibold text-g">
+                  <BadgeCheck className="h-4 w-4" /> Verified
+                </div>
+              )}
               {listing.address && (
                 <div className="flex items-center gap-1.5 text-[.88rem] text-ptext-mid">
                   <MapPin className="h-3.5 w-3.5 text-ptext-soft shrink-0" />
@@ -229,7 +243,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                   href={`tel:${listing.phone}`}
                   className="inline-flex items-center gap-2 bg-g hover:bg-g-dark text-white font-bold text-[.95rem] px-7 py-3 rounded-[10px] transition-colors"
                 >
-                  <Phone className="h-4 w-4" /> Call {listing.phone}
+                  <Phone className="h-4 w-4" /> Call {formatPhone(listing.phone)}
                 </a>
               )}
               {listing.email && (
@@ -252,7 +266,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           )}
 
           <InfoCard title="About This Stay">
-            <p className="text-[.93rem] text-ptext-mid leading-[1.8]">
+            <p className="text-[.93rem] text-ptext-mid leading-[1.8] whitespace-pre-line">
               {listing.description ?? generateListingDescription(listing)}
             </p>
           </InfoCard>
@@ -260,7 +274,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           {listing.amenities.length > 0 && (
             <InfoCard title="Amenities & Services">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {listing.amenities.map((a: any) => (
+                {listing.amenities.map((a) => (
                   <div key={a.id} className="flex items-center gap-2 bg-g-pale rounded-[10px] px-3.5 py-2.5 text-[.85rem] font-semibold text-g">
                     {a.name}
                   </div>
@@ -272,7 +286,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           {listing.hours.length > 0 && (
             <InfoCard title="Hours of Operation">
               <div className="space-y-2">
-                {listing.hours.map((h: any) => (
+                {listing.hours.map((h) => (
                   <div key={h.id} className="flex justify-between text-sm">
                     <span className="text-ptext-mid w-20">{DAYS[h.dayOfWeek]}</span>
                     <span className={h.isClosed ? "text-red-500" : "text-ptext"}>
@@ -309,7 +323,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
           <ReviewSection
             listingId={listing.id}
             listingName={listing.name}
-            initialReviews={listing.reviews.map((r: any) => ({
+            initialReviews={listing.reviews.map((r) => ({
               id: r.id,
               authorName: r.authorName,
               rating: r.rating,
@@ -332,19 +346,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             tier={listing.tier}
           />
 
-          <div className="bg-gradient-to-br from-[#FFF8F5] to-[#FFF0EA] border-[1.5px] border-[#FFD5C7] rounded-[14px] p-5 text-center">
-            <span className="block text-[.68rem] font-bold uppercase tracking-[.08em] text-[#C97A5A] mb-2.5">
-              Sponsored · Nearby Business
-            </span>
-            <div className="text-[2rem] mb-2">🏥</div>
-            <h4 className="font-[family-name:var(--font-nunito)] font-extrabold text-[.9rem] text-ptext mb-1.5">
-              Nearby Animal Clinic
-            </h4>
-            <p className="text-[.78rem] text-ptext-mid leading-[1.6] mb-3">Full-service vet nearby. New patients welcome.</p>
-            <a href="/advertise" className="block bg-o hover:bg-o-dark text-white font-bold text-[.8rem] py-2.5 rounded-lg transition-colors">
-              Advertise Here →
-            </a>
-          </div>
+          <AdvertiseCard />
 
           <AffiliateWidget />
         </aside>
@@ -357,7 +359,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             More Pet Boarding in {listing.city}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {similarListings.map((s: any) => (
+            {similarListings.map((s) => (
               <ListingCard key={s.id} listing={s} />
             ))}
           </div>

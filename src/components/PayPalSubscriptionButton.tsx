@@ -5,17 +5,28 @@ import Script from "next/script";
 
 interface Props {
   planId: string;
-  tier: "FEATURED" | "PREMIUM";
   onSuccess?: (subscriptionId: string) => void;
+}
+
+interface PayPalActions {
+  subscription: { create: (options: { plan_id: string }) => Promise<string> };
+}
+
+interface PayPalButtonOptions {
+  style: Record<string, string>;
+  createSubscription: (data: unknown, actions: PayPalActions) => Promise<string>;
+  onApprove: (data: { subscriptionID: string }) => Promise<void>;
+  onError: () => void;
+  onCancel: () => void;
 }
 
 declare global {
   interface Window {
-    paypal?: any;
+    paypal?: { Buttons: (options: PayPalButtonOptions) => { render: (el: HTMLElement) => void } };
   }
 }
 
-export function PayPalSubscriptionButton({ planId, tier, onSuccess }: Props) {
+export function PayPalSubscriptionButton({ planId, onSuccess }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const rendered    = useRef(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,10 +45,10 @@ export function PayPalSubscriptionButton({ planId, tier, onSuccess }: Props) {
           label:  "subscribe",
         },
 
-        createSubscription: (_: any, actions: any) =>
+        createSubscription: (_, actions) =>
           actions.subscription.create({ plan_id: planId }),
 
-        onApprove: async (data: any) => {
+        onApprove: async (data) => {
           setLoading(true);
           setError(null);
           try {

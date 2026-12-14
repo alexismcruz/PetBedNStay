@@ -19,8 +19,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-[.85rem] leading-[1.7] text-white/60">
-              The US&apos;s most comprehensive pet boarding directory. Find verified kennels,
-              hotels, and in-home sitters across all 50 states.
+              A free US pet boarding directory. Find kennels, pet hotels, and sitters near you
+              and contact them directly.
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export default function Footer() {
 
         <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-[.8rem] text-white/40">
           <span>&copy; {year} PetBedNStay. Built with 🐾 for pet parents everywhere.</span>
-          <span>All 50 states · 800+ listings · Always free to search</span>
+          <span>49 states · 800+ listings · Always free to search</span>
         </div>
       </div>
     </footer>

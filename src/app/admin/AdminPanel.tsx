@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { CheckCircle, Clock, ExternalLink, BadgeCheck, Users, Building2, Star, Crown } from "lucide-react";
 
 interface Request {
@@ -97,9 +98,9 @@ export default function AdminPanel({ token, requests, recentClaims, stats }: Pro
             <h1 className="text-xl font-bold">PetBedNStay Admin</h1>
             <p className="text-stone-400 text-sm mt-0.5">Internal dashboard</p>
           </div>
-          <a href="/" className="text-sm text-stone-400 hover:text-white transition-colors">
+          <Link href="/" className="text-sm text-stone-400 hover:text-white transition-colors">
             ← Back to site
-          </a>
+          </Link>
         </div>
       </div>
 

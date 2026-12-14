@@ -31,9 +31,9 @@ export default function FeaturedListings({ listings }: Props) {
         <div className="text-center mb-12">
           <span className="inline-block text-[.75rem] font-bold uppercase tracking-[.1em] text-o mb-2.5">Featured Stays</span>
           <h2 className="font-[family-name:var(--font-nunito)] font-black text-ptext" style={{ fontSize: "clamp(1.6rem,3vw,2.2rem)" }}>
-            Top-Rated Boarding Spots 🏅
+            Featured Boarding Spots 🏅
           </h2>
-          <p className="text-ptext-mid mt-2.5">Handpicked businesses with outstanding reviews from fellow pawrents</p>
+          <p className="text-ptext-mid mt-2.5">Businesses with priority placement on PetBedNStay</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

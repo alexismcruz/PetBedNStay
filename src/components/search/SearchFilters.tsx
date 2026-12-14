@@ -5,22 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { LocateFixed, Loader2, X, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { US_STATES } from "@/lib/utils";
 
-const PET_TYPES = [
-  { value: "",            label: "All Pets" },
-  { value: "dog",        label: "🐕 Dogs" },
-  { value: "cat",        label: "🐈 Cats" },
-  { value: "small dog",  label: "🐩 Small Dogs" },
-  { value: "large dog",  label: "🦮 Large Dogs" },
-  { value: "puppy",      label: "🐾 Puppies" },
-];
-
-const PRICE_OPTIONS = [
-  { value: "",    label: "Any Price" },
-  { value: "40",  label: "Under $40/night" },
-  { value: "60",  label: "Under $60/night" },
-  { value: "80",  label: "Under $80/night" },
-  { value: "100", label: "Under $100/night" },
-];
+// Pet type, price, tier and review filters are supported by /search but hidden here: no listing
+// has that data yet, so choosing one could only ever return nothing. Add them back once it does.
 
 export default function SearchFilters() {
   const router    = useRouter();
@@ -77,17 +63,17 @@ export default function SearchFilters() {
     <div className="flex flex-wrap gap-2 items-center">
       {/* Near me */}
       {isNearMe ? (
-        <div className="flex items-center gap-1 bg-brand-500 text-white text-sm font-medium px-3 py-2 rounded-lg">
+        <div className="flex items-center gap-1 bg-o text-white text-sm font-medium px-3 py-2 rounded-lg">
           <LocateFixed className="h-3.5 w-3.5 shrink-0" />
           <select
             value={params.get("radius") ?? "25"}
             onChange={(e) => update("radius", e.target.value)}
             className="bg-transparent text-white text-sm font-medium focus:outline-none cursor-pointer"
           >
-            <option value="10"  className="text-stone-800">Within 10 mi</option>
-            <option value="25"  className="text-stone-800">Within 25 mi</option>
-            <option value="50"  className="text-stone-800">Within 50 mi</option>
-            <option value="100" className="text-stone-800">Within 100 mi</option>
+            <option value="10"  className="text-ptext">Within 10 mi</option>
+            <option value="25"  className="text-ptext">Within 25 mi</option>
+            <option value="50"  className="text-ptext">Within 50 mi</option>
+            <option value="100" className="text-ptext">Within 100 mi</option>
           </select>
           <button onClick={clearNearMe} className="ml-1 hover:opacity-75"><X className="h-3.5 w-3.5" /></button>
         </div>
@@ -95,65 +81,33 @@ export default function SearchFilters() {
         <button
           onClick={handleNearMe}
           disabled={locating}
-          className="flex items-center gap-1.5 text-sm border border-amber-200 bg-white text-stone-700 hover:border-brand-400 hover:text-brand-600 px-3 py-2 rounded-lg transition-colors disabled:opacity-60"
+          className="flex items-center gap-1.5 text-sm border border-pborder bg-white text-ptext hover:border-g hover:text-g px-3 py-2 rounded-lg transition-colors disabled:opacity-60"
         >
           {locating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <LocateFixed className="h-3.5 w-3.5" />}
           {locating ? "Locating…" : "Near me"}
         </button>
       )}
-      {locError && <span className="text-xs text-red-500">Location unavailable</span>}
+      {locError && <span className="text-xs font-semibold text-red-600 md:text-y">Location unavailable</span>}
 
       {/* State */}
       <select value={params.get("state") ?? ""} onChange={(e) => update("state", e.target.value)}
-        className="text-sm border border-amber-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-stone-700">
+        className="text-sm border border-pborder rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-g-light text-ptext">
         <option value="">All States</option>
         {US_STATES.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
       </select>
 
       {/* Type */}
       <select value={params.get("type") ?? ""} onChange={(e) => update("type", e.target.value)}
-        className="text-sm border border-amber-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-stone-700">
+        className="text-sm border border-pborder rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-g-light text-ptext">
         <option value="">All Types</option>
         <option value="HOTEL">🏨 Hotel / Kennel</option>
         <option value="SITTER">🏠 Pet Sitter</option>
         <option value="BOTH">🐾 Both</option>
       </select>
 
-      {/* Pet type */}
-      <select value={params.get("petType") ?? ""} onChange={(e) => update("petType", e.target.value)}
-        className="text-sm border border-amber-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-stone-700">
-        {PET_TYPES.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
-      </select>
-
-      {/* Price */}
-      <select value={params.get("priceMax") ?? ""} onChange={(e) => update("priceMax", e.target.value)}
-        className="text-sm border border-amber-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-stone-700">
-        {PRICE_OPTIONS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
-      </select>
-
-      {/* Tier */}
-      <select value={params.get("tier") ?? ""} onChange={(e) => update("tier", e.target.value)}
-        className="text-sm border border-amber-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-stone-700">
-        <option value="">All Listings</option>
-        <option value="PREMIUM">⭐ Premium</option>
-        <option value="FEATURED">✨ Featured</option>
-      </select>
-
-      {/* Has Reviews */}
-      <button
-        onClick={() => update("hasReviews", params.get("hasReviews") ? "" : "1")}
-        className={`text-sm border rounded-lg px-3 py-2 transition-colors ${
-          params.get("hasReviews")
-            ? "bg-brand-500 text-white border-brand-500"
-            : "bg-white text-stone-700 border-amber-200 hover:border-brand-400"
-        }`}
-      >
-        ★ Has Reviews
-      </button>
-
       {/* Clear all */}
       {hasFilters && (
-        <button onClick={clearAll} className="text-sm text-stone-500 hover:text-brand-600 underline">
+        <button onClick={clearAll} className="text-sm text-ptext-mid md:text-white/85 md:hover:text-white underline">
           Clear all
         </button>
       )}
@@ -166,7 +120,7 @@ export default function SearchFilters() {
       <div className="md:hidden">
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex items-center gap-2 text-sm border border-amber-200 bg-white text-stone-700 px-3 py-2 rounded-lg w-full justify-between"
+          className="flex items-center gap-2 text-sm border border-pborder bg-white text-ptext px-3 py-2 rounded-lg w-full justify-between"
         >
           <span className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4" />
@@ -175,7 +129,7 @@ export default function SearchFilters() {
           <ChevronDown className={`h-4 w-4 transition-transform ${mobileOpen ? "rotate-180" : ""}`} />
         </button>
         {mobileOpen && (
-          <div className="mt-2 p-3 bg-white border border-amber-100 rounded-xl shadow-sm">
+          <div className="mt-2 p-3 bg-white border border-pborder rounded-xl shadow-sm">
             {filterRows}
           </div>
         )}

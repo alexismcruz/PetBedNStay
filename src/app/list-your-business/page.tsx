@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { US_STATES, cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { CheckCircle, BadgeCheck } from "lucide-react";
@@ -25,21 +26,21 @@ const BENEFITS = [
   { icon: "📞", title: "Direct Contact", body: "Inquiries go straight to you — no middleman, no booking fees, no commission. Your business, your relationship." },
   { icon: "⭐", title: "Build Social Proof", body: "Collect reviews from real clients. A strong rating signals trust immediately and converts browsing pawrents into bookings." },
   { icon: "🗺️", title: "Statewide Visibility", body: "Your listing is discoverable across your entire state — not just your immediate neighborhood. Great for travelers and relocators." },
-  { icon: "🚀", title: "Go Live in Minutes", body: "Fill out a simple form, submit your details, and you're live. No tech skills needed. Updates are easy anytime." },
+  { icon: "🚀", title: "Easy to Get Started", body: "Fill out one simple form and we'll do the rest. No tech skills needed, and we review new listings within 1–2 business days." },
 ];
 
 const STEPS = [
   { n: 1, title: "Fill Out the Listing Form", body: "Share your business name, location, contact info, the types of pets you accept, and the services you offer. Takes about 5 minutes." },
   { n: 2, title: "We Review & Verify", body: "Our team reviews every submission to keep the directory high quality. Standard listings are typically approved within 1–2 business days." },
-  { n: 3, title: "Go Live & Get Found", body: "Your listing appears in search results for pet owners looking in your state and city. We'll email you a direct link to share with clients." },
-  { n: 4, title: "Collect Reviews & Grow", body: "Ask happy clients to leave reviews. Ratings build trust and push your listing higher. Upgrade to Premium anytime to accelerate growth." },
+  { n: 3, title: "Go Live & Get Found", body: "Your listing appears in search results and on the pages for your city and state." },
+  { n: 4, title: "Collect Reviews & Grow", body: "Ask happy clients to leave reviews. Good ratings build trust with new customers. Upgrade anytime for priority placement." },
 ];
 
-const BIZ_REVIEWS = [
-  { text: '"We started getting calls from new clients within the first week of listing. The premium spotlight placement was absolutely worth it — our bookings are up 30% this summer."', name: "Jenny & Mark, Paws & Relax Suites", sub: "Austin, TX · Featured Listing" },
-  { text: '"I was skeptical at first since we already had Google, but the targeted traffic from PetBedNStay is different — these are people specifically looking for boarding, not just searching \'dogs near me.\'"', name: "Roberto G., Hill Country Pet Resort", sub: "Austin, TX · Standard Listing" },
-  { text: '"The free listing alone drove enough business to justify upgrading to premium. The analytics are helpful — I can see exactly how many people viewed my profile each month."', name: "Lisa T., Cozy Paws Sitter Service", sub: "Nashville, TN · Premium Listing" },
-];
+const PLAN_FEATURES = {
+  FREE:     ["Listed in search results", "Shown on the map", "City & state pages", "Contact info displayed"],
+  FEATURED: ["Everything in Free", "Featured badge", "Priority search placement", "Up to 3 photos", "Full description"],
+  PREMIUM:  ["Everything in Featured", "Premium badge", "Top of city & state pages", "Unlimited photos", "Hours & amenities"],
+};
 
 function SuccessScreen({ tier }: { tier: "FEATURED" | "PREMIUM" }) {
   return (
@@ -59,9 +60,9 @@ function SuccessScreen({ tier }: { tier: "FEATURED" | "PREMIUM" }) {
         >
           Email hello@petbednstay.com
         </a>
-        <a href="/" className="text-sm text-ptext-soft hover:text-g transition-colors">
+        <Link href="/" className="text-sm text-ptext-soft hover:text-g transition-colors">
           Return to home →
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -134,12 +135,12 @@ function ListYourBusinessForm() {
           <p className="text-ptext-mid">
             We&apos;ll review your submission and reach out within 1–2 business days to get your listing live.
           </p>
-          <a
+          <Link
             href="/"
             className="inline-block mt-6 bg-g text-white font-bold px-6 py-2.5 rounded-[10px] hover:bg-g-dark transition-colors"
           >
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -157,12 +158,12 @@ function ListYourBusinessForm() {
           <div className="inline-flex items-center gap-2 bg-white/12 border border-white/20 text-white text-[.8rem] font-bold px-4 py-1.5 rounded-full mb-6 uppercase tracking-[.06em]">
             🏡 For Pet Boarding Businesses
           </div>
-          <h1 className="font-[family-name:var(--font-nunito)] font-black text-white leading-[1.15] mb-4.5" style={{ fontSize: "clamp(2rem,4.5vw,3.2rem)" }}>
+          <h1 className="font-[family-name:var(--font-nunito)] font-black text-white leading-[1.15] mb-4" style={{ fontSize: "clamp(2rem,4.5vw,3.2rem)" }}>
             Get Your Business in Front of<br />
-            <em className="not-italic text-y">Thousands of Pawrents</em>
+            <em className="not-italic text-y">Local Pawrents</em>
           </h1>
           <p className="text-white/82 text-[1.05rem] max-w-[520px] mx-auto mb-8 leading-[1.7]">
-            PetBedNStay is the #1 US pet boarding directory. List your kennel, hotel, or sitter service and start getting found by pet owners across your state — for free.
+            PetBedNStay is a US pet boarding directory. List your kennel, hotel, or sitter service and start getting found by pet owners across your state — for free.
           </p>
           <div className="flex justify-center gap-3.5 flex-wrap">
             <a href="#get-listed" className="bg-o hover:bg-o-dark text-white font-extrabold text-[1rem] px-8 py-3.5 rounded-full transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(244,132,95,.4)]">
@@ -174,10 +175,10 @@ function ListYourBusinessForm() {
           </div>
           <div className="mt-10 flex justify-center gap-9 flex-wrap">
             {[
-              { strong: "800+", span: "Active Listings" },
+              { strong: "800+", span: "Listings" },
               { strong: "49",   span: "States Covered" },
               { strong: "Free", span: "Standard Listing" },
-              { strong: "~12k", span: "Monthly Searches" },
+              { strong: "0%", span: "Commission" },
             ].map((p) => (
               <div key={p.span} className="text-center">
                 <strong className="block font-[family-name:var(--font-nunito)] font-black text-[1.6rem] text-white">{p.strong}</strong>
@@ -211,84 +212,32 @@ function ListYourBusinessForm() {
         <div className="max-w-[960px] mx-auto">
           <div className="text-center mb-12">
             <span className="inline-block text-[.75rem] font-bold uppercase tracking-[.1em] text-o mb-2.5">Simple Pricing</span>
-            <h2 className="font-[family-name:var(--font-nunito)] font-black text-ptext" style={{ fontSize: "clamp(1.6rem,3vw,2.2rem)" }}>Two Tiers. Zero Surprises.</h2>
+            <h2 className="font-[family-name:var(--font-nunito)] font-black text-ptext" style={{ fontSize: "clamp(1.6rem,3vw,2.2rem)" }}>Simple Plans. Zero Surprises.</h2>
             <p className="text-ptext-mid mt-2.5">Start free. Upgrade when you&apos;re ready to stand out.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* FREE */}
-            <div className="border-2 border-pborder rounded-[14px] p-9 bg-white flex flex-col">
-              <div className="text-[.75rem] font-bold uppercase tracking-[.1em] text-ptext-soft mb-2.5">Standard Listing</div>
-              <div className="font-[family-name:var(--font-nunito)] font-black text-[2.4rem] text-ptext leading-none">
-                $0 <span className="text-[1rem] font-normal font-[family-name:var(--font-inter)] text-ptext-soft">/ forever</span>
-              </div>
-              <p className="text-[.88rem] text-ptext-mid mt-2.5 mb-6 leading-[1.6]">Everything you need to be discovered by pet owners searching in your area.</p>
-              <hr className="border-pborder mb-5" />
-              <ul className="flex flex-col gap-2.5 mb-7 flex-1">
-                {[
-                  ["Business name, address & phone", true],
-                  ["Business type & pet types accepted", true],
-                  ["Hours of operation", true],
-                  ["Up to 3 amenity tags", true],
-                  ["Link to your own website", true],
-                  ["Appears in state search results", true],
-                  ["Featured badge & highlight", false],
-                  ["Spotlight in search results", false],
-                  ["Priority placement in results", false],
-                ].map(([label, on]) => (
-                  <li key={label as string} className={cn("flex items-start gap-2.5 text-[.88rem]", on ? "text-ptext-mid" : "text-ptext-soft")}>
-                    <span className={cn("font-extrabold shrink-0", on ? "text-g" : "text-ptext-soft")}>{on ? "✓" : "–"}</span>
-                    {label}
-                  </li>
-                ))}
-              </ul>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <PlanCard name="Free Listing" price="$0" period="/ forever" desc="Get found by pet owners searching in your area." features={PLAN_FEATURES.FREE}>
               <a href="#get-listed" className="block text-center py-3.5 rounded-[10px] font-bold text-[.95rem] bg-g-pale text-g border-2 border-g-pale hover:bg-g hover:text-white hover:border-g transition-all">
                 Get Listed Free →
               </a>
-            </div>
+            </PlanCard>
 
-            {/* PREMIUM / FEATURED */}
-            <div className="relative border-2 border-o rounded-[14px] p-9 flex flex-col" style={{ background: "linear-gradient(160deg, #FFFAF8 0%, #FFF8F5 100%)", boxShadow: "0 0 0 4px rgba(244,132,95,.08), 0 8px 32px rgba(45,106,79,.14)" }}>
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-o text-white text-[.72rem] font-bold uppercase tracking-[.08em] px-4.5 py-1.5 rounded-full whitespace-nowrap">⭐ Most Popular</div>
-              <div className="text-[.75rem] font-bold uppercase tracking-[.1em] text-ptext-soft mb-2.5">Premium / Featured</div>
-              <div className="font-[family-name:var(--font-nunito)] font-black text-[2.4rem] text-ptext leading-none">
-                ${PRICING.FEATURED.amount} <span className="text-[1rem] font-normal font-[family-name:var(--font-inter)] text-ptext-soft">/ month</span>
-              </div>
-              <p className="text-[.88rem] text-ptext-mid mt-2.5 mb-6 leading-[1.6]">Maximum visibility. Your business stands out from the crowd and converts more leads.</p>
-              <hr className="border-pborder mb-5" />
-              <ul className="flex flex-col gap-2.5 mb-7 flex-1">
-                {[
-                  "Everything in Standard, plus:",
-                  "Featured badge on your listing card",
-                  "Top-of-results spotlight placement",
-                  "Up to 20 photos in gallery",
-                  "Full amenities list (unlimited tags)",
-                  "Detailed pricing table on profile",
-                  "Priority placement in search results",
-                  "Review response capability",
-                  "Monthly visibility analytics report",
-                ].map((label) => (
-                  <li key={label} className="flex items-start gap-2.5 text-[.88rem] text-ptext-mid">
-                    <span className="text-g font-extrabold shrink-0">✓</span>
-                    {label}
-                  </li>
-                ))}
-              </ul>
+            <PlanCard name="Featured" price={`$${PRICING.FEATURED.amount}`} period="/ month" desc="Stand out with a badge and priority placement above free listings." features={PLAN_FEATURES.FEATURED}>
               <PayPalSubscriptionButton
                 planId={PLAN_IDS.FEATURED}
-                tier="FEATURED"
                 onSuccess={() => { trackEvent("subscription_started", { plan: "featured" }); setPaidSuccess("FEATURED"); }}
               />
-              <div className="mt-3">
-                <PayPalSubscriptionButton
-                  planId={PLAN_IDS.PREMIUM}
-                  tier="PREMIUM"
-                  onSuccess={() => { trackEvent("subscription_started", { plan: "premium" }); setPaidSuccess("PREMIUM"); }}
-                />
-              </div>
-            </div>
+            </PlanCard>
+
+            <PlanCard highlight name="Premium" price={`$${PRICING.PREMIUM.amount}`} period="/ month" desc="Maximum visibility, with the top spot on your city and state pages." features={PLAN_FEATURES.PREMIUM}>
+              <PayPalSubscriptionButton
+                planId={PLAN_IDS.PREMIUM}
+                onSuccess={() => { trackEvent("subscription_started", { plan: "premium" }); setPaidSuccess("PREMIUM"); }}
+              />
+            </PlanCard>
           </div>
-          <p className="text-center text-[.82rem] text-ptext-soft mt-5">No long-term contracts. Cancel anytime. First month free for new premium listings.</p>
+          <p className="text-center text-[.82rem] text-ptext-soft mt-5">No long-term contracts. Cancel anytime from PayPal.</p>
         </div>
       </section>
 
@@ -313,25 +262,6 @@ function ListYourBusinessForm() {
         </div>
       </section>
 
-      {/* BUSINESS TESTIMONIALS */}
-      <section className="bg-g py-18 px-6">
-        <div className="max-w-[1000px] mx-auto">
-          <h2 className="font-[family-name:var(--font-nunito)] font-black text-[1.8rem] text-white text-center mb-10">What Business Owners Are Saying 🐾</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {BIZ_REVIEWS.map((r) => (
-              <div key={r.name} className="bg-white/10 border border-white/15 rounded-[14px] p-6.5">
-                <div className="text-y text-[.9rem] mb-3">★★★★★</div>
-                <p className="text-[.88rem] text-white/88 leading-[1.75] italic mb-4">{r.text}</p>
-                <div className="font-bold text-[.85rem] text-white">
-                  {r.name}
-                  <span className="block font-normal text-white/65 text-[.78rem] mt-0.5">{r.sub}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* LISTING FORM */}
       <section id="get-listed" className="py-20 px-6 max-w-[720px] mx-auto">
         {claimName && (
@@ -340,7 +270,7 @@ function ListYourBusinessForm() {
             <p className="text-sm text-ptext leading-relaxed">
               You&apos;re claiming <span className="font-semibold">{claimName}</span>. We&apos;ve pre-filled
               what we have — just add your contact details and anything you&apos;d like pet owners to see.
-              Once verified, you can add photos, prices, and hours.
+              Once we confirm it&apos;s yours, we can add photos, prices, and hours.
             </p>
           </div>
         )}
@@ -349,7 +279,7 @@ function ListYourBusinessForm() {
         </h2>
         <p className="text-ptext-mid mb-9">Fill out the form below and we&apos;ll review your listing within 1–2 business days. It&apos;s free to get started.</p>
 
-        <form onSubmit={handleSubmit} className="bg-white border-[1.5px] border-pborder rounded-[14px] p-10 shadow-[0_8px_32px_rgba(45,106,79,.14)] space-y-5">
+        <form onSubmit={handleSubmit} className="bg-white border-[1.5px] border-pborder rounded-[14px] p-6 sm:p-10 shadow-[0_8px_32px_rgba(45,106,79,.14)] space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Business Name *"        name="businessName" required placeholder="e.g. Paws & Relax Pet Hotel" defaultValue={claimName} />
             <Field label="Owner / Contact Name *" name="ownerName"    required placeholder="Jane Smith" />
@@ -374,7 +304,7 @@ function ListYourBusinessForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="City *" name="city" required placeholder="e.g. Austin" defaultValue={claimCity} />
-            <Field label="Phone Number *" name="phone" type="tel" placeholder="(512) 555-0100" />
+            <Field label="Phone Number" name="phone" type="tel" placeholder="(512) 555-0100" />
           </div>
 
           <Field label="Street Address" name="address" placeholder="e.g. 2415 S Lamar Blvd" />
@@ -410,6 +340,42 @@ function ListYourBusinessForm() {
           </p>
         </form>
       </section>
+    </div>
+  );
+}
+
+function PlanCard({
+  name, price, period, desc, features, highlight, children,
+}: {
+  name: string; price: string; period: string; desc: string; features: string[]; highlight?: boolean; children: React.ReactNode;
+}) {
+  return (
+    <div className={cn(
+      "relative border-2 rounded-[14px] p-7 flex flex-col",
+      highlight
+        ? "border-o bg-[#FFFAF8] shadow-[0_0_0_4px_rgba(244,132,95,.08),0_8px_32px_rgba(45,106,79,.14)]"
+        : "border-pborder bg-white",
+    )}>
+      {highlight && (
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-o text-white text-[.72rem] font-bold uppercase tracking-[.08em] px-4 py-1.5 rounded-full whitespace-nowrap">
+          ⭐ Top Placement
+        </div>
+      )}
+      <h3 className="text-[.75rem] font-bold uppercase tracking-[.1em] text-ptext-soft mb-2.5">{name}</h3>
+      <div className="font-[family-name:var(--font-nunito)] font-black text-[2.2rem] text-ptext leading-none">
+        {price} <span className="text-[1rem] font-normal font-[family-name:var(--font-inter)] text-ptext-soft">{period}</span>
+      </div>
+      <p className="text-[.88rem] text-ptext-mid mt-2.5 mb-6 leading-[1.6]">{desc}</p>
+      <hr className="border-pborder mb-5" />
+      <ul className="flex flex-col gap-2.5 mb-7 flex-1">
+        {features.map((f) => (
+          <li key={f} className="flex items-start gap-2.5 text-[.88rem] text-ptext-mid">
+            <span className="text-g font-extrabold shrink-0">✓</span>
+            {f}
+          </li>
+        ))}
+      </ul>
+      {children}
     </div>
   );
 }

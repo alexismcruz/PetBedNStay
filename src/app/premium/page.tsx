@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Check, Star, Zap, Crown, X, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { US_STATES } from "@/lib/utils";
@@ -85,7 +86,7 @@ function FreeListingModal({ onClose }: { onClose: () => void }) {
         <div className="sticky top-0 bg-white border-b border-amber-100 px-6 py-4 flex items-center justify-between rounded-t-2xl z-10">
           <div>
             <h2 className="text-lg font-bold text-stone-800">Free Listing Request</h2>
-            <p className="text-xs text-stone-400 mt-0.5">We'll get you live within 1–2 business days</p>
+            <p className="text-xs text-stone-400 mt-0.5">We&apos;ll get you live within 1–2 business days</p>
           </div>
           <button
             onClick={handleClose}
@@ -218,9 +219,9 @@ function SuccessScreen({ tier }: { tier: "FEATURED" | "PREMIUM" }) {
         >
           Email hello@petbednstay.com
         </a>
-        <a href="/" className="text-sm text-stone-400 hover:text-brand-600 transition-colors">
+        <Link href="/" className="text-sm text-stone-400 hover:text-brand-600 transition-colors">
           Return to home →
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -322,7 +323,6 @@ export default function PremiumPage() {
             </ul>
             <PayPalSubscriptionButton
               planId={PLAN_IDS.FEATURED}
-              tier="FEATURED"
               onSuccess={() => setSuccess("FEATURED")}
             />
           </div>
@@ -363,7 +363,6 @@ export default function PremiumPage() {
             </ul>
             <PayPalSubscriptionButton
               planId={PLAN_IDS.PREMIUM}
-              tier="PREMIUM"
               onSuccess={() => setSuccess("PREMIUM")}
             />
           </div>

@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import ListingCard from "@/components/listings/ListingCard";
+import type { Listing } from "@/types";
 
 const KEY = "pbs_favorites";
 
 export default function SavedPage() {
-  const [listings, setListings] = useState<any[]>([]);
+  const [listings, setListings] = useState<Listing[]>([]);
   const [loading,  setLoading]  = useState(true);
 
   useEffect(() => {

@@ -1,8 +1,8 @@
 const steps = [
-  { num: 1, icon: "🔍", title: "Search Your Area",     body: "Enter your city, zip code, or state. Filter by pet type — dogs, cats, exotics, or all furry friends." },
-  { num: 2, icon: "📋", title: "Compare Options",      body: "Browse kennels, hotels, and sitters side by side. Read real reviews from real pawrents like you." },
+  { num: 1, icon: "🔍", title: "Search Your Area",     body: "Enter your city or state, or use Near Me to see what's close by." },
+  { num: 2, icon: "📋", title: "Compare Options",      body: "Browse kennels, hotels, and sitters, then check each one's Google and Yelp reviews from its listing." },
   { num: 3, icon: "📞", title: "Contact Directly",     body: "Reach out straight to the business — no middleman, no extra fees. Book on your terms." },
-  { num: 4, icon: "✈️", title: "Travel Worry-Free",    body: "Your pet is in great hands. Enjoy your trip knowing they're happy, safe, and well cared for." },
+  { num: 4, icon: "✈️", title: "Travel Worry-Free",    body: "Pick the place that feels right for your pet, then enjoy your trip with one less thing to worry about." },
 ];
 
 export default function HowItWorks() {
@@ -11,7 +11,7 @@ export default function HowItWorks() {
       <div className="text-center mb-12">
         <span className="inline-block text-[.75rem] font-bold uppercase tracking-[.1em] text-o mb-2.5">Super Simple</span>
         <h2 className="font-[family-name:var(--font-nunito)] font-black text-ptext" style={{ fontSize: "clamp(1.6rem,3vw,2.2rem)" }}>
-          Finding a Stay Takes 3 Steps 🐾
+          Find a Stay in 4 Easy Steps 🐾
         </h2>
         <p className="text-ptext-mid mt-2.5">No accounts needed. No booking fees. Just find and contact directly.</p>
       </div>

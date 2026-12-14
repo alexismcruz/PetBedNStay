@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -14,8 +14,20 @@ function getFavorites(): string[] {
   }
 }
 
+const CHANGED = "pbs-favorites-changed";
+
 function saveFavorites(ids: string[]) {
   localStorage.setItem(KEY, JSON.stringify(ids));
+  window.dispatchEvent(new Event(CHANGED));
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(CHANGED, onChange);
+  window.addEventListener("storage", onChange); // changes made in other tabs
+  return () => {
+    window.removeEventListener(CHANGED, onChange);
+    window.removeEventListener("storage", onChange);
+  };
 }
 
 interface Props {
@@ -24,12 +36,8 @@ interface Props {
 }
 
 export default function FavoriteButton({ listingId, className }: Props) {
-  const [saved, setSaved] = useState(false);
-  const [pop,   setPop]   = useState(false);
-
-  useEffect(() => {
-    setSaved(getFavorites().includes(listingId));
-  }, [listingId]);
+  const saved = useSyncExternalStore(subscribe, () => getFavorites().includes(listingId), () => false);
+  const [pop, setPop] = useState(false);
 
   function toggle(e: React.MouseEvent) {
     e.preventDefault();
@@ -39,7 +47,6 @@ export default function FavoriteButton({ listingId, className }: Props) {
       ? current.filter((id) => id !== listingId)
       : [...current, listingId];
     saveFavorites(next);
-    setSaved(!current.includes(listingId));
     setPop(true);
     setTimeout(() => setPop(false), 800);
   }

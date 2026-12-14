@@ -6,6 +6,7 @@ import { US_STATES, getStateName } from "@/lib/utils";
 import ListingCard from "@/components/listings/ListingCard";
 import MapWrapper from "@/components/map/MapWrapper";
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import type { Listing } from "@/types";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -57,7 +58,7 @@ export default async function CityPage({
   const stateName = getStateName(state);
   const cityName = city.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
-  let listings: any[] = [];
+  let listings: Listing[] = [];
   try {
     listings = await getCityData(state, city);
   } catch {
@@ -83,7 +84,7 @@ export default async function CityPage({
     "@type": "ItemList",
     name: `Pet Boarding in ${cityName}, ${stateName}`,
     numberOfItems: listings.length,
-    itemListElement: listings.map((l: any, i: number) => ({
+    itemListElement: listings.map((l, i) => ({
       "@type": "ListItem",
       position: i + 1,
       url: `https://petbednstay.com/listing/${l.slug}`,

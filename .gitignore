@@ -45,3 +45,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# outreach campaign data (contains personal email addresses) - never commit
+/*.csv
+/scrape-progress.json
+/build-campaign-list.mjs
+/export-campaign-emails.mjs
+/export-no-email.mjs
+/merge-campaign.mjs
+/prune-offbrand.mjs
+/scrape-emails.mjs
+/campaign-day1-claim.md
+
+# original HTML mockups (already converted to pages)
+/index.html
+/search.html
+/listing.html
+/for-businesses.html

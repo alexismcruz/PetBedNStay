@@ -23,6 +23,7 @@ function getTier(planId: string): string {
 
 export async function POST(req: NextRequest) {
   let body: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped external JSON
   let event: any;
 
   try {

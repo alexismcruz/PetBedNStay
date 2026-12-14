@@ -19,10 +19,13 @@ export default function MapView({ listings, center, zoom = 5, className }: Props
 
     let L: typeof import("leaflet");
     let map: import("leaflet").Map;
+    let cancelled = false;
 
     async function initMap() {
       L = (await import("leaflet")).default;
       await import("leaflet/dist/leaflet.css");
+      // Unmounted (or re-run) while Leaflet was loading: starting now would initialise the map twice
+      if (cancelled || !mapRef.current) return;
 
       // Fix default marker icons
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -38,7 +41,7 @@ export default function MapView({ listings, center, zoom = 5, className }: Props
         ? [validListings[0].lat!, validListings[0].lng!]
         : [39.5, -98.35]);
 
-      map = L.map(mapRef.current!).setView(defaultCenter, zoom);
+      map = L.map(mapRef.current).setView(defaultCenter, zoom);
       mapInstanceRef.current = map;
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -82,6 +85,7 @@ export default function MapView({ listings, center, zoom = 5, className }: Props
     initMap();
 
     return () => {
+      cancelled = true;
       if (mapInstanceRef.current) {
         (mapInstanceRef.current as import("leaflet").Map).remove();
         mapInstanceRef.current = null;

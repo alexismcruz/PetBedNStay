@@ -56,8 +56,8 @@ export default function ReviewSection({ listingId, listingName, initialReviews }
       setSubmitted(true);
       setShowForm(false);
       resetForm();
-    } catch (err: any) {
-      setError(err.message ?? "Something went wrong. Please try again.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }

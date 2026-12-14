@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { US_STATES } from "@/lib/utils";
 
 interface Props {
   listingCount?: number;
@@ -12,7 +11,6 @@ interface Props {
 
 export default function Hero({ listingCount = 800, stateCount = 49 }: Props) {
   const router = useRouter();
-  const [petType, setPetType] = useState("");
   const [location, setLocation] = useState("");
 
   function handleSearch(e: React.FormEvent) {
@@ -52,22 +50,14 @@ export default function Hero({ listingCount = 800, stateCount = 49 }: Props) {
         {/* Search box */}
         <form onSubmit={handleSearch}
           className="bg-white rounded-2xl shadow-[0_8px_40px_rgba(0,0,0,.2)] p-2 flex flex-col sm:flex-row sm:items-stretch gap-2 max-w-[620px] mx-auto">
-          <div className="flex flex-1 flex-col sm:flex-row">
-            <input
-              type="text"
-              value={petType}
-              onChange={(e) => setPetType(e.target.value)}
-              placeholder="🐾  Dog, cat, rabbit…"
-              className="flex-1 px-4 py-2.5 text-ptext text-[.95rem] placeholder:text-ptext-soft border-none outline-none bg-transparent sm:border-r sm:border-pborder rounded-lg sm:rounded-none sm:rounded-l-lg font-[family-name:var(--font-inter)]"
-            />
-            <input
-              type="text"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              placeholder="📍  City or state"
-              className="flex-1 px-4 py-2.5 text-ptext text-[.95rem] placeholder:text-ptext-soft border-t sm:border-t-0 border-pborder outline-none bg-transparent rounded-lg sm:rounded-none sm:rounded-r-lg font-[family-name:var(--font-inter)]"
-            />
-          </div>
+          <input
+            type="text"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            placeholder="📍  City or state"
+            aria-label="City or state"
+            className="flex-1 min-w-0 px-4 py-2.5 text-ptext text-[.95rem] placeholder:text-ptext-soft border-none outline-none bg-transparent rounded-lg font-[family-name:var(--font-inter)]"
+          />
           <button
             type="submit"
             className="bg-o hover:bg-o-dark text-white font-bold text-[.95rem] px-6 py-3 rounded-xl flex items-center justify-center gap-2 shrink-0 transition-colors self-stretch min-h-[48px]"
@@ -80,7 +70,7 @@ export default function Hero({ listingCount = 800, stateCount = 49 }: Props) {
         {/* Hero stats */}
         <div className="flex justify-center gap-10 mt-11 flex-wrap">
           {[
-            { value: `${listingCount}+`, label: "Verified Listings" },
+            { value: `${listingCount}+`, label: "Listings" },
             { value: String(stateCount), label: "States Covered" },
             { value: "3 Types",          label: "Hotels · Kennels · Sitters" },
             { value: "Free",             label: "To Search & Browse" },
@@ -92,6 +82,11 @@ export default function Hero({ listingCount = 800, stateCount = 49 }: Props) {
           ))}
         </div>
       </div>
+
+      {/* Wavy bottom edge, blends into the next section */}
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden className="absolute inset-x-0 -bottom-px w-full h-10 sm:h-[60px]">
+        <path d="M0 30 C240 0 480 2 720 26 S1200 54 1440 16 L1440 60 L0 60Z" fill="#FAFAF5" />
+      </svg>
     </section>
   );
 }

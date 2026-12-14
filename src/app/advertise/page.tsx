@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { BarChart2, MapPin, Target, CheckCircle } from "lucide-react";
 import { US_STATES } from "@/lib/utils";
 
@@ -116,11 +117,11 @@ export default function AdvertisePage() {
           <CheckCircle className="h-16 w-16 text-forest-500 mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-stone-800 mb-2">Request Received!</h1>
           <p className="text-stone-500 mb-2">
-            We'll review your ad request and reach out within 24 hours with next steps and a payment link.
+            We&apos;ll review your ad request and reach out within 24 hours with next steps and a payment link.
           </p>
-          <a href="/" className="inline-block mt-6 bg-brand-500 text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-brand-600 transition-colors">
+          <Link href="/" className="inline-block mt-6 bg-brand-500 text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-brand-600 transition-colors">
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -279,7 +280,7 @@ export default function AdvertisePage() {
               {loading ? "Submitting…" : `Request ${selectedSpot.name} — $${billing === "monthly" ? selectedSpot.monthlyPrice + "/mo" : selectedSpot.oneTimePrice + " one-time"}`}
             </button>
             <p className="text-xs text-stone-400 text-center">
-              We'll follow up within 24 hours with a payment link and ad specs. No charge until you confirm.
+              We&apos;ll follow up within 24 hours with a payment link and ad specs. No charge until you confirm.
             </p>
           </form>
         </div>
@@ -301,7 +302,7 @@ export default function AdvertisePage() {
       <div className="bg-stone-900 rounded-2xl p-8 text-center text-white">
         <h2 className="text-2xl font-bold mb-2">Have Questions First?</h2>
         <p className="text-stone-400 mb-6 max-w-md mx-auto">
-          We're happy to discuss custom packages, bulk state buys, or long-term campaigns.
+          We&apos;re happy to discuss custom packages, bulk state buys, or long-term campaigns.
         </p>
         <a
           href="mailto:ads@petbednstay.com"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Mail, MessageSquare, Building2, CheckCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -47,12 +48,12 @@ export default function ContactPage() {
           <p className="text-stone-500 text-sm leading-relaxed">
             Thanks for reaching out. We typically reply within 1–2 business days.
           </p>
-          <a
+          <Link
             href="/"
             className="inline-block mt-6 bg-brand-500 text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-brand-600 transition-colors text-sm"
           >
             Back to Home
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -98,12 +99,12 @@ export default function ContactPage() {
               <p className="text-sm text-stone-500 mb-3">
                 Want to claim, update, or remove your listing?
               </p>
-              <a
+              <Link
                 href="/list-your-business"
                 className="inline-block text-sm bg-brand-500 hover:bg-brand-600 text-white font-semibold px-4 py-2 rounded-lg transition-colors"
               >
                 Claim Your Listing
-              </a>
+              </Link>
             </div>
 
             <div className="bg-white rounded-2xl border border-amber-100 shadow-sm p-5">

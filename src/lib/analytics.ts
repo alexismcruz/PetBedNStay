@@ -6,7 +6,7 @@ export function trackEvent(
   eventName: string,
   params?: Record<string, string | number>,
 ) {
-  if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
-    (window as any).gtag("event", eventName, params);
-  }
+  if (typeof window === "undefined") return;
+  const { gtag } = window as Window & { gtag?: (...args: unknown[]) => void };
+  if (typeof gtag === "function") gtag("event", eventName, params);
 }

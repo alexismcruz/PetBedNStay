@@ -1,7 +1,7 @@
 import Hero from "@/components/home/Hero";
 import FeaturedListings from "@/components/home/FeaturedListings";
 import HowItWorks from "@/components/home/HowItWorks";
-import HappyPawrents from "@/components/home/HappyPawrents";
+import WhyPetOwners from "@/components/home/WhyPetOwners";
 import StateGrid from "@/components/home/StateGrid";
 import TrustBand from "@/components/home/TrustBand";
 import { db } from "@/lib/db";
@@ -26,16 +26,22 @@ async function getCounts() {
   try {
     const [listings, states] = await Promise.all([
       db.listing.count({ where: { isActive: true } }),
-      db.listing.groupBy({ by: ["stateSlug"], where: { isActive: true } }),
+      db.listing.groupBy({ by: ["stateSlug"], where: { isActive: true }, _count: { _all: true } }),
     ]);
-    return { listings, states: states.length };
+    return {
+      listings,
+      states: states.map((s) => ({ slug: s.stateSlug, count: s._count._all })).sort((a, b) => b.count - a.count),
+    };
   } catch {
-    return { listings: 800, states: 49 };
+    return { listings: 0, states: [] };
   }
 }
 
 export default async function HomePage() {
   const [featured, counts] = await Promise.all([getFeaturedListings(), getCounts()]);
+
+  const listingCount = counts.listings || 800;
+  const stateCount   = counts.states.length || 49;
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
@@ -55,28 +61,22 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
 
       {/* Hero with stats built-in */}
-      <Hero listingCount={counts.listings || 800} stateCount={counts.states || 49} />
-
-      {/* Wave divider */}
-      <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
-        className="block -mt-px w-full" style={{ background: "#2D6A4F" }}>
-        <path d="M0 48 C360 0 1080 0 1440 48 L1440 48 L0 48Z" fill="#FAFAF5"/>
-      </svg>
+      <Hero listingCount={listingCount} stateCount={stateCount} />
 
       {/* Browse by State */}
-      <StateGrid />
+      <StateGrid states={counts.states} />
 
       {/* Featured listings */}
-      <FeaturedListings listings={featured as any[]} />
+      <FeaturedListings listings={featured} />
 
       {/* How it works */}
       <HowItWorks />
 
       {/* Trust band */}
-      <TrustBand />
+      <TrustBand listingCount={listingCount} stateCount={stateCount} />
 
-      {/* Testimonials */}
-      <HappyPawrents />
+      {/* Why pet owners use the site */}
+      <WhyPetOwners />
 
       {/* Business CTA */}
       <div className="py-[60px] px-6 text-center" style={{ background: "linear-gradient(135deg, #F4845F 0%, #F9A87A 100%)" }}>
@@ -84,7 +84,7 @@ export default async function HomePage() {
           Own a Pet Boarding Business? 🏡
         </h2>
         <p className="text-white/88 text-[1rem] mb-7">
-          Join 800+ businesses already listed. It&apos;s free to get started — upgrade anytime for premium placement.
+          List it for free and help local pet owners find you. Upgrade anytime for priority placement.
         </p>
         <Link
           href="/list-your-business"

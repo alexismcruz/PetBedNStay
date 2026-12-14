@@ -117,11 +117,7 @@ export default async function StatePage({
   if (!US_STATES.find((s) => s.slug === state)) notFound();
 
   const stateName = getStateName(state);
-  let data = {
-    listings:   [] as any[],
-    content:    null as any,
-    cityCounts: [] as any[],
-  };
+  let data: Awaited<ReturnType<typeof getStateData>> = { listings: [], content: null, cityCounts: [] };
 
   try {
     data = await getStateData(state);
@@ -134,7 +130,7 @@ export default async function StatePage({
     .map((l) => ({ id: l.id, name: l.name, lat: l.lat, lng: l.lng, city: l.city, state: l.state, slug: l.slug, tier: l.tier }));
 
   const shownListings = data.listings.length;
-  const totalCount    = data.cityCounts.reduce((acc: number, c: any) => acc + c._count._all, 0);
+  const totalCount    = data.cityCounts.reduce((acc, c) => acc + c._count._all, 0);
   const isCapped      = shownListings >= 48 && totalCount > shownListings;
   const totalCities   = data.cityCounts.length;
   const topCities     = data.cityCounts.slice(0, 24);
@@ -171,7 +167,7 @@ export default async function StatePage({
     "@type": "ItemList",
     name: `Pet Boarding Facilities in ${stateName}`,
     numberOfItems: data.listings.length,
-    itemListElement: data.listings.map((l: any, i: number) => ({
+    itemListElement: data.listings.map((l, i) => ({
       "@type": "ListItem",
       position: i + 1,
       url: `https://petbednstay.com/listing/${l.slug}`,
@@ -240,7 +236,7 @@ export default async function StatePage({
         <div className="mb-10">
           <h2 className="text-lg font-semibold text-stone-700 mb-4">Browse by City</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-            {topCities.map((c: any) => (
+            {topCities.map((c) => (
               <Link
                 key={c.citySlug}
                 href={`/${state}/${c.citySlug}`}
