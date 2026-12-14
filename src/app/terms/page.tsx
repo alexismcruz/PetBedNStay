@@ -95,7 +95,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-base font-semibold text-stone-800 mb-3">6. Paid Plans & Subscriptions</h2>
             <p className="mb-3">
-              Featured and Premium listing plans are billed as monthly subscriptions via PayPal. By subscribing, you agree to PayPal&apos;s terms of service. You may cancel your subscription at any time through your PayPal account. Cancellations take effect at the end of the current billing period — no partial refunds are provided for unused time.
+              Featured listings are billed as a monthly subscription via PayPal. By subscribing, you agree to PayPal&apos;s terms of service. You may cancel your subscription at any time through your PayPal account. Cancellations take effect at the end of the current billing period — no partial refunds are provided for unused time.
             </p>
             <p>
               PetBedNStay reserves the right to modify pricing at any time. Existing subscribers will be notified of

@@ -2,6 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { FEATURED_PHOTO_LIMIT } from "@/lib/pricing";
 import { BadgeCheck, MapPin, Phone, Mail } from "lucide-react";
 import { db } from "@/lib/db";
 import { typeLabel, DAYS, getPlaceholderPhoto, googleMapsUrl, generateListingDescription, getStateAbbr, formatPhone } from "@/lib/utils";
@@ -88,7 +89,9 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   }
 
   const primaryImage = listing.images.find((i) => i.isPrimary) ?? listing.images[0];
-  const otherImages = listing.images.filter((i) => i !== primaryImage).slice(0, 2);
+  const extraImages = listing.images.filter((i) => i !== primaryImage).slice(0, FEATURED_PHOTO_LIMIT - 1);
+  const otherImages = extraImages.slice(0, 2); // beside the main photo
+  const morePhotos = extraImages.slice(2); // in their own section further down
   const photoUrl = primaryImage?.url ?? getPlaceholderPhoto(listing.id, listing.type);
   const isLogo = photoUrl.includes("logo");
   const mapsUrl = googleMapsUrl(listing);
@@ -270,6 +273,18 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               {listing.description ?? generateListingDescription(listing)}
             </p>
           </InfoCard>
+
+          {morePhotos.length > 0 && (
+            <InfoCard title="More Photos">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {morePhotos.map((img, i) => (
+                  <a key={img.id} href={img.url} target="_blank" rel="noopener noreferrer" className="relative aspect-[4/3] rounded-[10px] overflow-hidden bg-g-pale">
+                    <Image src={img.url} alt={`${listing.name} photo ${i + 4}`} fill className="object-cover hover:scale-105 transition-transform" sizes="(max-width: 640px) 50vw, 260px" />
+                  </a>
+                ))}
+              </div>
+            </InfoCard>
+          )}
 
           {listing.amenities.length > 0 && (
             <InfoCard title="Amenities & Services">

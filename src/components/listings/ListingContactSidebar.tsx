@@ -119,7 +119,7 @@ export default function ListingContactSidebar({
           <Star className="h-8 w-8 text-brand-500 mx-auto" />
           <p className="text-sm font-semibold text-stone-800">Is this your business?</p>
           <p className="text-xs text-stone-500">
-            Claim and upgrade to Featured or Premium to add photos, a full description, and get priority placement.
+            Claim it and upgrade to Featured to add photos, a full description, and get priority placement.
           </p>
           <Link
             href="/list-your-business#pricing"

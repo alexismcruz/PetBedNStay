@@ -6,13 +6,10 @@ import Link from "next/link";
 import { US_STATES, cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { CheckCircle, BadgeCheck } from "lucide-react";
-import { PRICING } from "@/lib/pricing";
+import { PRICING, FEATURED_PHOTO_LIMIT } from "@/lib/pricing";
 import { PayPalSubscriptionButton } from "@/components/PayPalSubscriptionButton";
 
-const PLAN_IDS: Record<string, string> = {
-  FEATURED: process.env.NEXT_PUBLIC_PAYPAL_FEATURED_PLAN_ID ?? "P-3XH954649X9970221NIMRLII",
-  PREMIUM:  process.env.NEXT_PUBLIC_PAYPAL_PREMIUM_PLAN_ID  ?? "P-8P733851T85464150NIMR3VA",
-};
+const FEATURED_PLAN_ID = process.env.NEXT_PUBLIC_PAYPAL_FEATURED_PLAN_ID ?? "P-3XH954649X9970221NIMRLII";
 
 const LISTING_TYPES = [
   { value: "HOTEL", label: "Pet Hotel / Boarding Facility" },
@@ -38,21 +35,20 @@ const STEPS = [
 
 const PLAN_FEATURES = {
   FREE:     ["Listed in search results", "Shown on the map", "City & state pages", "Contact info displayed"],
-  FEATURED: ["Everything in Free", "Featured badge", "Priority search placement", "Up to 3 photos", "Full description"],
-  PREMIUM:  ["Everything in Featured", "Premium badge", "Top of city & state pages", "Unlimited photos", "Hours & amenities"],
+  FEATURED: ["Everything in Free", "Featured badge", "Placed above free listings in search, city & state pages", `Up to ${FEATURED_PHOTO_LIMIT} photos`, "Full description", "Hours & amenities"],
 };
 
-function SuccessScreen({ tier }: { tier: "FEATURED" | "PREMIUM" }) {
+function SuccessScreen() {
   return (
     <div className="bg-cream min-h-screen flex items-center justify-center px-4">
       <div className="bg-white rounded-[14px] border-[1.5px] border-pborder shadow-[0_8px_32px_rgba(45,106,79,.14)] p-10 max-w-md w-full text-center">
         <div className="text-5xl mb-4">🎉</div>
         <h1 className="font-[family-name:var(--font-nunito)] font-black text-2xl text-ptext mb-2">
-          You&apos;re subscribed to {tier === "FEATURED" ? "Featured" : "Premium"}!
+          You&apos;re subscribed to Featured!
         </h1>
         <p className="text-ptext-mid text-sm leading-relaxed mb-6">
-          Payment confirmed. Email us your business name or listing URL and we&apos;ll
-          upgrade your listing within 24 hours.
+          Payment confirmed. Email us your business name or listing URL, plus your photos, hours and
+          amenities, and we&apos;ll upgrade your listing within 24 hours.
         </p>
         <a
           href="mailto:hello@petbednstay.com?subject=Listing%20Upgrade%20Request"
@@ -85,7 +81,7 @@ function ListYourBusinessForm() {
     US_STATES.find((s) => s.slug === claimStateRaw || s.name === claimStateRaw)?.slug ?? "";
 
   const [submitted,    setSubmitted]    = useState(false);
-  const [paidSuccess,  setPaidSuccess]  = useState<"FEATURED" | "PREMIUM" | null>(null);
+  const [paidSuccess,  setPaidSuccess]  = useState(false);
   const [loading,      setLoading]      = useState(false);
   const [error,        setError]        = useState("");
 
@@ -124,7 +120,7 @@ function ListYourBusinessForm() {
     }
   }
 
-  if (paidSuccess) return <SuccessScreen tier={paidSuccess} />;
+  if (paidSuccess) return <SuccessScreen />;
 
   if (submitted) {
     return (
@@ -170,7 +166,7 @@ function ListYourBusinessForm() {
               🐾 List My Business — Free
             </a>
             <a href="#pricing" className="bg-white/12 border-2 border-white/40 text-white font-bold text-[.95rem] px-7 py-3 rounded-full transition-all hover:bg-white/20 backdrop-blur-sm">
-              See Premium Options
+              See Featured Plan
             </a>
           </div>
           <div className="mt-10 flex justify-center gap-9 flex-wrap">
@@ -208,36 +204,29 @@ function ListYourBusinessForm() {
       </section>
 
       {/* PRICING */}
-      <section id="pricing" className="bg-white py-20 px-6">
+      <section id="pricing" className="scroll-mt-8 bg-white py-20 px-6">
         <div className="max-w-[960px] mx-auto">
           <div className="text-center mb-12">
             <span className="inline-block text-[.75rem] font-bold uppercase tracking-[.1em] text-o mb-2.5">Simple Pricing</span>
-            <h2 className="font-[family-name:var(--font-nunito)] font-black text-ptext" style={{ fontSize: "clamp(1.6rem,3vw,2.2rem)" }}>Simple Plans. Zero Surprises.</h2>
+            <h2 className="font-[family-name:var(--font-nunito)] font-black text-ptext" style={{ fontSize: "clamp(1.6rem,3vw,2.2rem)" }}>One Simple Upgrade. Zero Surprises.</h2>
             <p className="text-ptext-mid mt-2.5">Start free. Upgrade when you&apos;re ready to stand out.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-[720px] mx-auto">
             <PlanCard name="Free Listing" price="$0" period="/ forever" desc="Get found by pet owners searching in your area." features={PLAN_FEATURES.FREE}>
               <a href="#get-listed" className="block text-center py-3.5 rounded-[10px] font-bold text-[.95rem] bg-g-pale text-g border-2 border-g-pale hover:bg-g hover:text-white hover:border-g transition-all">
                 Get Listed Free →
               </a>
             </PlanCard>
 
-            <PlanCard name="Featured" price={`$${PRICING.FEATURED.amount}`} period="/ month" desc="Stand out with a badge and priority placement above free listings." features={PLAN_FEATURES.FEATURED}>
+            <PlanCard highlight name="Featured" price={`$${PRICING.FEATURED.amount}`} period="/ month" desc="Stand out with a badge and priority placement above free listings." features={PLAN_FEATURES.FEATURED}>
               <PayPalSubscriptionButton
-                planId={PLAN_IDS.FEATURED}
-                onSuccess={() => { trackEvent("subscription_started", { plan: "featured" }); setPaidSuccess("FEATURED"); }}
-              />
-            </PlanCard>
-
-            <PlanCard highlight name="Premium" price={`$${PRICING.PREMIUM.amount}`} period="/ month" desc="Maximum visibility, with the top spot on your city and state pages." features={PLAN_FEATURES.PREMIUM}>
-              <PayPalSubscriptionButton
-                planId={PLAN_IDS.PREMIUM}
-                onSuccess={() => { trackEvent("subscription_started", { plan: "premium" }); setPaidSuccess("PREMIUM"); }}
+                planId={FEATURED_PLAN_ID}
+                onSuccess={() => { trackEvent("subscription_started", { plan: "featured" }); setPaidSuccess(true); }}
               />
             </PlanCard>
           </div>
-          <p className="text-center text-[.82rem] text-ptext-soft mt-5">No long-term contracts. Cancel anytime from PayPal.</p>
+          <p className="text-center text-[.82rem] text-ptext-soft mt-5">Billed monthly. No long-term contracts, cancel anytime from PayPal.</p>
         </div>
       </section>
 
@@ -263,7 +252,7 @@ function ListYourBusinessForm() {
       </section>
 
       {/* LISTING FORM */}
-      <section id="get-listed" className="py-20 px-6 max-w-[720px] mx-auto">
+      <section id="get-listed" className="scroll-mt-8 py-20 px-6 max-w-[720px] mx-auto">
         {claimName && (
           <div className="mb-6 bg-g-pale border border-g-light/40 rounded-[14px] p-4 flex items-start gap-3">
             <BadgeCheck className="h-5 w-5 text-g shrink-0 mt-0.5" />
@@ -336,7 +325,7 @@ function ListYourBusinessForm() {
 
           <p className="text-center text-[.78rem] text-ptext-soft">
             🔒 We never share your information. Want faster placement?{" "}
-            <a href="#pricing" className="text-g hover:underline">See premium plans ↑</a>.
+            <a href="#pricing" className="text-g hover:underline">See the Featured plan ↑</a>.
           </p>
         </form>
       </section>

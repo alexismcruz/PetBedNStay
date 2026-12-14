@@ -68,7 +68,7 @@ export async function sendListingRequestNotification(data: {
         <p>We've received your listing request for <strong>${data.businessName}</strong> and will review it within <strong>1–2 business days</strong>.</p>
         <p>Once approved, your listing will appear on PetBedNStay for pet owners in ${data.city}, ${data.state} to find.</p>
         <p style="margin-top:24px;">Want to get to the top of search results faster?<br/>
-          <a href="https://petbednstay.com/list-your-business#pricing" style="color:#c96b2c;">Upgrade to Featured or Premium →</a>
+          <a href="https://petbednstay.com/list-your-business#pricing" style="color:#c96b2c;">Upgrade to Featured →</a>
         </p>
         <hr style="margin:24px 0;border:none;border-top:1px solid #eee;"/>
         <p style="color:#999;font-size:12px;">PetBedNStay — Trusted pet boarding directory across all 50 states</p>

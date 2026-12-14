@@ -49,7 +49,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { href: "/list-your-business",          label: "List Free" },
-                { href: "/list-your-business#pricing",  label: "Premium Listing" },
+                { href: "/list-your-business#pricing",  label: "Featured Listing" },
                 { href: "/list-your-business",          label: "Claim Listing" },
               ].map((l) => (
                 <li key={l.label}>
