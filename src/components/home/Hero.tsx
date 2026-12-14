@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
+import { HolidayHeroScene } from "@/components/seasonal/HolidayDecor";
 
 interface Props {
   listingCount?: number;
@@ -22,7 +23,7 @@ export default function Hero({ listingCount = 800, stateCount = 49 }: Props) {
 
   return (
     <section
-      className="relative text-white text-center overflow-hidden py-20 px-6 pb-[100px]"
+      className="relative text-white text-center overflow-hidden py-20 px-6 pb-[130px] lg:pb-[110px]"
       style={{ background: "linear-gradient(145deg, #1B4D35 0%, #2D6A4F 60%, #3A8C6A 100%)" }}
     >
       {/* Subtle dot pattern */}
@@ -30,6 +31,8 @@ export default function Hero({ listingCount = 800, stateCount = 49 }: Props) {
         className="absolute inset-0 pointer-events-none"
         style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px)", backgroundSize: "60px 60px" }}
       />
+
+      <HolidayHeroScene />
 
       <div className="relative max-w-2xl mx-auto">
         {/* Tag */}

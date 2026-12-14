@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { PawPrint } from "lucide-react";
+import { HolidayFooterSnow } from "@/components/seasonal/HolidayDecor";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-g-dark text-white/80">
-      <div className="max-w-[1200px] mx-auto px-6 pt-14 pb-8">
+    <footer className="relative bg-g-dark text-white/80">
+      <HolidayFooterSnow />
+      <div className="max-w-[1200px] mx-auto px-6 pt-16 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div>

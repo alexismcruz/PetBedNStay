@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu, X, Search, PawPrint } from "lucide-react";
+import { HolidayLights, HolidayRibbon, LogoSantaHat } from "@/components/seasonal/HolidayDecor";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -20,11 +21,13 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-[#E0EDE2] shadow-[0_1px_8px_rgba(0,0,0,.06)]">
+      <HolidayRibbon />
       <div className="max-w-[1200px] mx-auto px-6 flex items-center gap-6 h-[68px]">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0 no-underline">
-          <span className="w-10 h-10 bg-g rounded-[10px] flex items-center justify-center">
+          <span className="relative w-10 h-10 bg-g rounded-[10px] flex items-center justify-center">
             <PawPrint className="h-5 w-5 text-white" />
+            <LogoSantaHat />
           </span>
           <span className="font-[family-name:var(--font-nunito)] font-black text-[1.2rem] text-g">
             PetBed<span className="text-o">N</span>Stay
@@ -94,6 +97,7 @@ export default function Header() {
           </nav>
         </div>
       )}
+      {!open && <HolidayLights />}
     </header>
   );
 }

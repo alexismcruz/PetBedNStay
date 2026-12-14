@@ -80,3 +80,31 @@ body {
 .form-field::placeholder {
   color: var(--color-ptext-soft);
 }
+
+/* Christmas decorations (src/components/seasonal/HolidayDecor.tsx) */
+.holiday-bulb { animation: holiday-twinkle 2.4s ease-in-out infinite; }
+.holiday-flake { opacity: 0; animation: holiday-fall linear infinite; }
+.holiday-tail { transform-box: fill-box; transform-origin: bottom center; animation: holiday-wag 1.6s ease-in-out infinite alternate; }
+.holiday-ribbon {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 12px, transparent 12px 24px),
+    linear-gradient(90deg, #9B1B30, #C0273D 50%, #9B1B30);
+}
+@keyframes holiday-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .45; }
+}
+@keyframes holiday-fall {
+  0%   { transform: translate(0, -10px); opacity: 0; }
+  10%  { opacity: .8; }
+  50%  { transform: translate(14px, 340px); }
+  90%  { opacity: .8; }
+  100% { transform: translate(-6px, 680px); opacity: 0; }
+}
+@keyframes holiday-wag {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-bulb, .holiday-flake, .holiday-tail { animation: none; }
+}
